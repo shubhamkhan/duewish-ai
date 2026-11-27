@@ -177,7 +177,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
                   Option B: Upload Statement / Bill (PDF or Image)
                 </label>
                 <p className="mb-2 text-xs text-slate-500">
-                  Download a sample text file below, then select it here. PDF and image extraction requires Gemini.
+                  Download a sample file below, then select it here. PDF and image extraction requires Gemini.
                 </p>
                 <label className="border-2 border-dashed border-slate-700 hover:border-blue-500/50 bg-slate-950/40 rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer transition-colors">
                   <UploadCloud className="w-8 h-8 text-slate-400 mb-2" />
@@ -216,6 +216,18 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
                       </button>
                     );
                   })}
+                  {['Rent_invoice.pdf', 'CC_statement.pdf'].map((filename) => (
+                    <a
+                      key={filename}
+                      href={`/samples/${filename}`}
+                      download={filename}
+                      title={`Download ${filename}`}
+                      className="flex max-w-full items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950/60 px-2.5 py-1.5 text-xs text-slate-300 hover:border-blue-500 hover:text-white"
+                    >
+                      <Download className="h-3.5 w-3.5 shrink-0 text-blue-400" />
+                      <span className="max-w-[190px] truncate">{filename}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
 

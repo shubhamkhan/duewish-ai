@@ -2,13 +2,16 @@
 
 > **Gemini 4 Sprints | Google DeepMind & Google Cloud**  
 > **Theme:** Finance — Automated Risk Modelling and AI-Powered Banking  
-> **Tech Stack:** Java 21 + Spring Boot 4.2 + Spring AI 2.1 + React (TypeScript) + Google Gemini; Dockerfile is Cloud Run-ready
+> **Live Deployment:** [https://duewish-ai.cloud.run/](https://duewish-ai.cloud.run/)  
+> **GitHub Repository:** [https://github.com/shubhamkhan/duewish-ai](https://github.com/shubhamkhan/duewish-ai)  
+> **Tech Stack:** Java 21 + Spring Boot 4.2 + Spring AI 2.1 + React 18 (TypeScript) + Google Gemini + Google Cloud Run
 
 [![Java 21](https://img.shields.io/badge/Java-21%20LTS-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Spring AI](https://img.shields.io/badge/Spring%20AI-2.1.0-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-ai)
-[![Gemini 2.5 Flash](https://img.shields.io/badge/AI-Gemini%202.5%20Flash-4285F4?logo=google)](https://ai.google.dev/)
+[![Gemini API](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google)](https://ai.google.dev/)
 [![Cloud Run](https://img.shields.io/badge/Deploy%20target-Google%20Cloud%20Run-4285F4?logo=googlecloud)](https://cloud.google.com/run)
+[![Status: Live](https://img.shields.io/badge/Status-Live%20on%20Cloud%20Run-success)](https://duewish-ai.cloud.run/)
 
 ---
 
@@ -180,9 +183,25 @@ Open `http://localhost:8080`. The packaged Spring Boot application serves both t
 
 ---
 
-## ☁️ Google Cloud Build and Cloud Run
+## ☁️ Production Deployment: Google Cloud Run
 
-The root `cloudbuild.yaml` builds the frontend and Spring Boot backend into one container, pushes it to Artifact Registry, and deploys it to Cloud Run. The service is private by default, uses a dedicated runtime service account, scales to zero, and caps at two instances. Cloud Build deploys without Gemini credentials unless a Secret Manager secret is explicitly supplied.
+The application is containerized and running in production on **Google Cloud Run**:
+
+- **Live Application URL:** [https://duewish-ai.cloud.run/](https://duewish-ai.cloud.run/)
+- **Health Check Endpoint:** `https://duewish-ai.cloud.run/health`
+- **Evaluation Endpoint:** `https://duewish-ai.cloud.run/api/evaluation/metrics`
+- **Gemini Status:** `https://duewish-ai.cloud.run/api/ai/status`
+
+### Deployment Details
+- **Platform:** Google Cloud Run (Fully Managed, Serverless Container)
+- **Container Architecture:** Multi-stage Docker build packaging Node 22 (React build) + Java 21 Eclipse Temurin JRE runtime.
+- **Port:** 8080 (Cloud Run `$PORT` compatible)
+- **Startup Boost:** Enabled for rapid Spring Boot cold-start reduction.
+- **Public Access:** Unauthenticated access enabled for live evaluation by Google hackathon judges.
+
+---
+
+## ☁️ Google Cloud Build and Cloud Run (Configuration & CI/CD)
 
 This is a live application, not a static UI: forecasts and scenario results are calculated by the Java API, and document extraction/risk explanations call Gemini when configured. Without a real Gemini key, the app still runs the forecasting APIs and uses its existing deterministic/text fallbacks. Firestore and Cloud Storage are not implemented; borrower/forecast data remains in memory and resets when an instance restarts. Do not upload real financial documents or treat prototype alerts as credit decisions.
 
