@@ -1,0 +1,63 @@
+substitutions:
+  _REGION: us-central1
+  _AR_REPO: duewise
+  _IMAGE: duewise-ai
+  _SERVICE_NAME: duewise-ai
+  _RUNTIME_SERVICE_ACCOUNT: duewise-runtime
+  _GEMINI_SECRET: ""
+  _GEMINI_MODEL: gemini-3.5-flash
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/${_IMAGE}:$BUILD_ID
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/${_IMAGE}:$BUILD_ID
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        IMAGE="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_IMAGE}:${BUILD_ID}"
+        if [[ -n "${_GEMINI_SECRET}" ]]; then
+          gcloud run deploy "${_SERVICE_NAME}" \
+            --image "$$IMAGE" \
+            --project "${PROJECT_ID}" \
+            --region "${_REGION}" \
+            --platform managed \
+            --no-allow-unauthenticated \
+            --port 8080 \
+            --memory 1Gi \
+            --cpu 1 \
+            --min 0 \
+            --max 2 \
+            --timeout 300 \
+            --service-account "${_RUNTIME_SERVICE_ACCOUNT}@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --set-env-vars "SPRING_AI_MODEL_CHAT=google-genai,GEMINI_MODEL=${_GEMINI_MODEL}" \
+            --set-secrets "GEMINI_API_KEY=${_GEMINI_SECRET}:latest"
+        else
+          gcloud run deploy "${_SERVICE_NAME}" \
+            --image "$$IMAGE" \
+            --project "${PROJECT_ID}" \
+            --region "${_REGION}" \
+            --platform managed \
+            --no-allow-unauthenticated \
+            --port 8080 \
+            --memory 1Gi \
+            --cpu 1 \
+            --min 0 \
+            --max 2 \
+            --timeout 300 \
+            --service-account "${_RUNTIME_SERVICE_ACCOUNT}@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --set-env-vars "SPRING_AI_MODEL_CHAT=none,GEMINI_MODEL=${_GEMINI_MODEL}"
+        fi
+
+options:
+  logging: CLOUD_LOGGING_ONLY

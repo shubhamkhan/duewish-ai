@@ -1,0 +1,6 @@
+
+# Local secrets and build outputs
+.env
+**/.env
+frontend/node_modules/
+backend/target/

@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f8fafd;
+  color: #202124;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: 2px;
+}
+
+/* Map the existing dark-slate utility classes to light surfaces during the theme transition. */
+[class~="bg-slate-950"],
+[class*="bg-slate-950/"] {
+  background-color: #f8fafd !important;
+}
+
+[class~="bg-slate-900"],
+[class*="bg-slate-900/"] {
+  background-color: #fff !important;
+}
+
+[class~="bg-slate-800"],
+[class*="bg-slate-800/"] {
+  background-color: #f1f3f4 !important;
+}
+
+[class~="bg-slate-700"],
+[class*="bg-slate-700/"] {
+  background-color: #e8eaed !important;
+}
+
+[class~="hover:bg-slate-950"]:hover,
+[class~="hover:bg-slate-900"]:hover {
+  background-color: #f1f3f4 !important;
+}
+
+[class~="hover:bg-slate-800"]:hover,
+[class~="hover:bg-slate-700"]:hover {
+  background-color: #e8eaed !important;
+}
+
+[class*="border-slate-900"],
+[class*="border-slate-800"],
+[class*="border-slate-700"] {
+  border-color: #dadce0;
+}
+
+[class*="text-slate-100"] {
+  color: #202124 !important;
+}
+
+[class*="text-slate-200"] {
+  color: #3c4043 !important;
+}
+
+[class*="text-slate-300"],
+[class*="text-slate-400"] {
+  color: #5f6368 !important;
+}
+
+[class*="text-slate-500"],
+[class*="text-slate-600"] {
+  color: #5f6368 !important;
+}
+
+[class~="text-blue-300"],
+[class~="text-blue-400"],
+[class~="text-indigo-300"],
+[class~="text-indigo-400"] {
+  color: #1967d2 !important;
+}
+
+[class~="text-rose-300"],
+[class~="text-rose-400"],
+[class~="text-pink-300"],
+[class~="text-pink-400"] {
+  color: #b3261e !important;
+}
+
+[class~="text-emerald-300"],
+[class~="text-emerald-400"],
+[class~="text-green-300"],
+[class~="text-green-400"] {
+  color: #137333 !important;
+}
+
+[class~="text-amber-300"],
+[class~="text-amber-400"],
+[class~="text-yellow-300"],
+[class~="text-yellow-400"] {
+  color: #8d4b00 !important;
+}
+
+[class~="text-purple-300"],
+[class~="text-purple-400"] {
+  color: #6a1b9a !important;
+}
+
+[class~="text-[10px]"] {
+  font-size: 0.6875rem !important;
+}
+
+[class~="text-[11px]"] {
+  font-size: 0.75rem !important;
+}
+
+.text-white {
+  color: #202124 !important;
+}
+
+button.text-white,
+.text-white.bg-blue-600,
+.text-white.bg-emerald-600,
+.text-white.bg-gradient-to-r,
+.text-white.bg-gradient-to-tr {
+  color: #fff !important;
+}
+
+.bg-blue-600 > .text-white {
+  color: #fff !important;
+}
+
+button.text-white.bg-blue-600\/20 {
+  color: #174ea6 !important;
+}
+
+button.text-white:disabled {
+  color: #70757a !important;
+}
+
+input,
+select,
+textarea {
+  color: #202124;
+  background-color: #fff;
+}
+
+input::placeholder {
+  color: #80868b;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f3f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bdc1c6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa0a6;
+}

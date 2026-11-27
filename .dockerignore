@@ -1,0 +1,9 @@
+node_modules
+frontend/node_modules
+backend/target
+backend/src/main/resources/static
+.git
+.env
+**/.env
+.DS_Store
+*.log
